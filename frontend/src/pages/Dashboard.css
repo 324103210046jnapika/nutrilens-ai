@@ -1,0 +1,339 @@
+.dashboard-page {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+}
+
+@media (max-height: 800px) and (min-width: 1025px) {
+    .dashboard-page {
+        gap: 12px;
+    }
+    .dashboard-stats-grid {
+        gap: 12px !important;
+        margin-bottom: 0 !important;
+    }
+    .dashboard-stats-grid .nl-card {
+        padding: 12px 16px !important;
+    }
+    .dashboard-meals-list {
+        gap: 8px !important;
+        margin-top: 0 !important;
+    }
+    .dashboard-meal-item {
+        padding: 8px 14px !important;
+    }
+}
+
+.dashboard-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--space-5);
+    margin-bottom: var(--space-2);
+}
+
+.dashboard-day-selector {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    overflow-x: auto;
+    padding-bottom: var(--space-2);
+    margin-bottom: var(--space-4);
+}
+
+.dashboard-day-btn {
+    padding: 8px 18px;
+    border-radius: var(--radius-full);
+    border: 1px solid var(--color-border);
+    background: var(--color-surface);
+    color: var(--color-text-secondary);
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all var(--transition-fast);
+}
+
+.dashboard-day-btn:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary-dark);
+}
+
+.dashboard-day-btn.active {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    color: #ffffff;
+    box-shadow: var(--shadow-sm);
+}
+
+.dashboard-meals-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    margin-top: var(--space-3);
+}
+
+.dashboard-meal-item {
+    display: flex;
+    flex-direction: column;
+    padding: var(--space-4) var(--space-5);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    transition: all var(--transition-normal);
+}
+
+.dashboard-meal-item:hover {
+    border-color: var(--color-primary-light);
+    box-shadow: var(--shadow-sm);
+}
+
+.dashboard-meal-item.completed {
+    background: var(--color-surface-hover);
+    border-color: var(--color-border);
+    opacity: 0.88;
+}
+
+.dashboard-meal-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: var(--space-3);
+}
+
+.dashboard-meal-info-left {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-4);
+}
+
+.dashboard-meal-icon-box {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-md);
+    background: var(--color-primary-surface);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    flex-shrink: 0;
+}
+
+.dashboard-meal-meta {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    margin-bottom: 4px;
+}
+
+.dashboard-meal-type-label {
+    text-transform: uppercase;
+    font-size: 0.82rem;
+    font-weight: 800;
+    letter-spacing: 0.6px;
+    color: var(--color-primary-dark);
+}
+
+.dashboard-meal-time-tag {
+    font-size: 0.88rem;
+    color: var(--color-text-secondary);
+    font-weight: 500;
+}
+
+.dashboard-meal-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--color-text-main);
+    margin: 0 0 6px;
+}
+
+.dashboard-meal-foods {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 8px 0;
+    padding: 0;
+    list-style: none;
+}
+
+.dashboard-food-chip {
+    font-size: 0.88rem;
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    padding: 5px 12px;
+    border-radius: var(--radius-sm);
+    color: var(--color-text-secondary);
+}
+
+.dashboard-food-chip strong {
+    color: var(--color-text-main);
+    margin-left: 4px;
+}
+
+.dashboard-meal-footer-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: var(--space-3);
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--color-border-subtle);
+}
+
+.dashboard-meal-macros {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    font-size: 0.85rem;
+    color: var(--color-text-secondary);
+}
+
+.dashboard-meal-macros strong {
+    color: var(--color-text-main);
+}
+
+.dashboard-meal-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+}
+
+.toggle-complete-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: none;
+    border: 1px solid var(--color-border);
+    padding: 6px 12px;
+    border-radius: var(--radius-md);
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    color: var(--color-text-secondary);
+    transition: all var(--transition-fast);
+}
+
+.toggle-complete-btn:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary-dark);
+}
+
+.toggle-complete-btn.active {
+    background: var(--color-primary-surface);
+    border-color: var(--color-primary-border);
+    color: var(--color-primary-dark);
+}
+
+@media (max-width: 768px) {
+    .dashboard-meal-header-row {
+        flex-direction: column;
+    }
+
+    .dashboard-meal-footer-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--space-3);
+    }
+
+    .dashboard-meal-actions {
+        width: 100%;
+        justify-content: space-between;
+    }
+}
+
+/* Smart Meal Alarm Modal & Toast styles */
+.dashboard-toast {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 18px;
+    border-radius: var(--radius-lg);
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin-bottom: var(--space-3);
+    animation: fadeIn 0.3s ease-out;
+}
+
+.dashboard-toast--success {
+    background: var(--color-primary-surface);
+    color: var(--color-primary-darker);
+    border: 1px solid var(--color-primary-border);
+}
+
+.dashboard-toast--warning {
+    background: var(--color-warning-surface);
+    color: var(--color-warning-dark);
+    border: 1px solid var(--color-warning-border);
+}
+
+.dashboard-toast--error {
+    background: var(--color-danger-surface);
+    color: var(--color-danger-dark);
+    border: 1px solid var(--color-danger-border);
+}
+
+.dashboard-toast--info {
+    background: var(--color-surface);
+    color: var(--color-text-main);
+    border: 1px solid var(--color-border);
+}
+
+.alarm-modal-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 20px;
+}
+
+.alarm-modal-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-2xl);
+    padding: 32px;
+    max-width: 440px;
+    width: 100%;
+    text-align: center;
+    box-shadow: var(--shadow-xl);
+    animation: scaleIn 0.25s ease-out;
+}
+
+.alarm-modal-icon {
+    font-size: 2.5rem;
+    margin-bottom: 12px;
+}
+
+.alarm-modal-title {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--color-text-main);
+    margin: 0 0 10px;
+}
+
+.alarm-modal-description {
+    font-size: 0.92rem;
+    color: var(--color-text-secondary);
+    line-height: 1.5;
+    margin: 0 0 24px;
+}
+
+.alarm-modal-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scaleIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+}

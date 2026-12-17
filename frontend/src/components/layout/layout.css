@@ -1,0 +1,555 @@
+/* =========================================
+   APPLICATION SHELL & LAYOUT STYLES
+   ========================================= */
+
+.app-layout {
+    display: flex;
+    min-height: 100vh;
+    background-color: var(--color-bg);
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    color: var(--color-text-primary);
+    position: relative;
+}
+
+/* --- SIDEBAR STYLES --- */
+.app-sidebar {
+    width: var(--sidebar-width);
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    background: var(--color-surface);
+    border-right: 1px solid var(--color-border);
+    display: flex;
+    flex-direction: column;
+    z-index: 100;
+    transition: transform var(--transition-normal);
+}
+
+.sidebar-header {
+    padding: var(--space-5) var(--space-6);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--color-border-light);
+}
+
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    text-decoration: none;
+    color: var(--color-primary-darker);
+}
+
+.sidebar-brand__icon {
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-md);
+    background: var(--color-primary-surface);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    box-shadow: 0 4px 12px rgba(22, 163, 74, 0.12);
+}
+
+.sidebar-brand__text {
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar-brand__name {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--color-primary-darker);
+    line-height: 1.2;
+}
+
+.sidebar-brand__tag {
+    font-size: var(--font-size-xs, 0.82rem);
+    font-weight: 700;
+    color: var(--color-primary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.sidebar-close-btn {
+    display: none;
+    font-size: 20px;
+    color: var(--color-text-muted);
+    padding: 4px;
+}
+
+/* Sidebar Nav Links */
+.sidebar-nav {
+    flex: 1;
+    padding: var(--space-4) var(--space-3);
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.sidebar-nav-item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: 11px 16px;
+    border-radius: var(--radius-md);
+    color: var(--color-text-secondary);
+    font-weight: 600;
+    font-size: 0.92rem;
+    text-decoration: none;
+    transition: all var(--transition-fast);
+    position: relative;
+}
+
+.sidebar-nav-item:hover {
+    background-color: var(--color-surface-hover);
+    color: var(--color-text-primary);
+}
+
+.sidebar-nav-item.active {
+    background-color: var(--color-primary-surface);
+    color: var(--color-primary-dark);
+    font-weight: 700;
+}
+
+.sidebar-nav-item.active::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 15%;
+    height: 70%;
+    width: 4px;
+    background-color: var(--color-primary);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+.sidebar-nav-item__icon {
+    font-size: 18px;
+    width: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Bottom Status Card */
+.sidebar-footer {
+    padding: var(--space-4) var(--space-4);
+    border-top: 1px solid var(--color-border-light);
+}
+
+.sync-card {
+    background: linear-gradient(145deg, #f0fdf4, #ecfdf3);
+    border: 1px solid var(--color-primary-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-3) var(--space-4);
+}
+
+.sync-card__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 6px;
+}
+
+.sync-card__title {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--color-primary-darker);
+}
+
+.sync-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--color-primary-light);
+    box-shadow: 0 0 8px rgba(34, 197, 94, 0.6);
+    animation: sync-pulse 2s infinite;
+}
+
+@keyframes sync-pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.6; transform: scale(1.2); }
+}
+
+.sync-card__details {
+    font-size: 0.85rem;
+    color: var(--color-text-secondary);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.sync-card__time {
+    font-weight: 700;
+    color: var(--color-primary-dark);
+}
+
+/* --- MAIN WRAPPER & HEADER --- */
+.app-main-wrapper {
+    flex: 1;
+    margin-left: var(--sidebar-width);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-width: 0; /* Prevents overflow issues with flex children */
+}
+
+.app-header {
+    height: var(--header-height);
+    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+    padding: 0 var(--space-8);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 90;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+}
+
+.mobile-menu-btn {
+    display: none;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-md);
+    background: var(--color-surface-hover);
+    color: var(--color-text-primary);
+    font-size: 20px;
+    align-items: center;
+    justify-content: center;
+}
+
+.header-greeting h2 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--color-text-primary);
+    margin: 0;
+}
+
+.header-greeting p {
+    font-size: 0.88rem;
+    color: var(--color-text-secondary);
+    margin-top: 2px;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+}
+
+.ai-coach-pill {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    background: var(--color-primary-surface);
+    border: 1px solid var(--color-primary-border);
+    border-radius: var(--radius-full);
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--color-primary-dark);
+}
+
+.ai-coach-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: var(--color-primary);
+}
+
+.header-icon-btn {
+    width: 42px;
+    height: 42px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
+    background: var(--color-surface);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    color: var(--color-text-secondary);
+    position: relative;
+}
+
+.header-icon-btn:hover {
+    background-color: var(--color-surface-hover);
+    color: var(--color-text-primary);
+}
+
+.notification-dot {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: var(--color-warning);
+}
+
+.user-profile-menu {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: 4px 8px 4px 4px;
+    border-radius: var(--radius-full);
+    border: 1px solid var(--color-border);
+    background: var(--color-surface);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.user-profile-menu:hover {
+    border-color: var(--color-border-strong);
+    background: var(--color-surface-hover);
+}
+
+.user-avatar-circle {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--color-primary-subtle);
+    color: var(--color-primary-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.95rem;
+}
+
+.user-profile-name {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--color-text-primary);
+    max-width: 120px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* --- PAGE CONTENT CONTAINER --- */
+.app-content-container {
+    flex: 1;
+    max-width: var(--content-max-width);
+    width: 100%;
+    margin: 0 auto;
+    padding: var(--space-6) var(--space-8);
+    box-sizing: border-box;
+}
+
+@media (max-width: 1200px) {
+    .app-content-container {
+        padding: var(--space-5) var(--space-5);
+    }
+}
+
+@media (max-height: 800px) and (min-width: 1025px) {
+    .app-header {
+        height: 64px;
+    }
+    .app-content-container {
+        padding: var(--space-5) var(--space-6);
+    }
+}
+
+/* --- RESPONSIVE DRAWER & BREAKPOINTS --- */
+.sidebar-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.35);
+    backdrop-filter: blur(2px);
+    z-index: 99;
+}
+
+@media (max-width: 1024px) {
+    .app-header {
+        padding: 0 var(--space-5);
+    }
+    
+    .app-content-container {
+        padding: var(--space-6) var(--space-5);
+    }
+
+    .ai-coach-pill span:last-child {
+        display: none;
+    }
+}
+
+@media (max-width: 860px) {
+    .app-sidebar {
+        transform: translateX(-100%);
+    }
+
+    .app-sidebar.mobile-open {
+        transform: translateX(0);
+        box-shadow: 0 0 30px rgba(0, 0, 0, 0.15);
+    }
+
+    .sidebar-close-btn {
+        display: block;
+    }
+
+    .sidebar-overlay.mobile-open {
+        display: block;
+    }
+
+    .app-main-wrapper {
+        margin-left: 0;
+    }
+
+    .mobile-menu-btn {
+        display: flex;
+    }
+
+    .user-profile-name {
+        display: none;
+    }
+}
+
+/* Mobile responsive background handling */
+@media (max-width: 768px) {
+    .app-layout {
+        background-attachment: scroll;
+        background-position: center top;
+        background-size: cover;
+    }
+}
+
+/* --- NOTIFICATIONS DROPDOWN PANEL (BUG 1 FIX) --- */
+.header-notifications-panel {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 8px);
+    width: 340px;
+    max-width: calc(100vw - 32px);
+    background: var(--color-surface, #ffffff);
+    border: 1px solid var(--color-border, #e2e8f0);
+    border-radius: var(--radius-lg, 12px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12), 0 4px 10px rgba(0, 0, 0, 0.05);
+    z-index: 1000;
+    overflow: hidden;
+    animation: fadeIn 0.15s ease-out;
+}
+
+.notifications-panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--color-border-light, #f1f5f9);
+    background: var(--color-surface-hover, #f8fafc);
+}
+
+.notifications-panel-close-btn {
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-size: 0.95rem;
+    color: var(--color-text-muted, #94a3b8);
+    padding: 4px 8px;
+    border-radius: var(--radius-sm, 4px);
+    line-height: 1;
+}
+
+.notifications-panel-close-btn:hover {
+    color: var(--color-text-primary, #0f172a);
+    background: var(--color-border-light, #e2e8f0);
+}
+
+.notifications-panel-content {
+    padding: 12px 16px;
+    max-height: 380px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.notifications-panel-section {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.notifications-section-title {
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--color-text-muted, #94a3b8);
+}
+
+.notifications-status-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 10px;
+    border-radius: var(--radius-md, 8px);
+    background: var(--color-surface-hover, #f8fafc);
+    border: 1px solid var(--color-border-light, #f1f5f9);
+    font-size: 0.85rem;
+}
+
+.notifications-meal-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 0;
+    font-size: 0.85rem;
+    border-bottom: 1px dashed var(--color-border-light, #f1f5f9);
+}
+
+.notifications-meal-item:last-child {
+    border-bottom: none;
+}
+
+.notifications-panel-footer {
+    padding: 10px 16px;
+    border-top: 1px solid var(--color-border-light, #f1f5f9);
+    background: var(--color-surface-hover, #f8fafc);
+    text-align: center;
+}
+
+.notifications-settings-link {
+    background: none;
+    border: none;
+    color: var(--color-primary-dark, #15803d);
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 4px 6px;
+    width: 100%;
+    text-align: center;
+    border-radius: var(--radius-sm, 4px);
+    transition: background-color var(--transition-fast, 0.15s);
+}
+
+.notifications-settings-link:hover {
+    background-color: var(--color-primary-surface, #f0fdf4);
+}
+
+@media (max-width: 480px) {
+    .header-notifications-panel {
+        right: -60px;
+        width: 300px;
+    }
+}
+

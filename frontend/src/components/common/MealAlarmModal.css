@@ -1,0 +1,240 @@
+/* NutriLens AI - Meal Alarm Modal & Floating Notification Styles */
+
+.meal-alarm-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-4);
+    animation: alarmFadeIn 0.25s ease-out;
+}
+
+@keyframes alarmFadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.96);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.meal-alarm-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.65);
+    backdrop-filter: blur(4px);
+}
+
+.meal-alarm-card {
+    position: relative;
+    z-index: 100000;
+    width: 100%;
+    max-width: 520px;
+    background: #ffffff;
+    border-radius: var(--radius-xl, 16px);
+    box-shadow: 0 20px 45px -10px rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(22, 163, 74, 0.2);
+    border: 2px solid var(--color-primary, #16a34a);
+    padding: var(--space-6, 24px);
+    overflow: hidden;
+}
+
+.meal-alarm-header {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-4, 16px);
+    margin-bottom: var(--space-4, 16px);
+}
+
+.meal-alarm-bell-wrap {
+    position: relative;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: #f0fdf4;
+    border: 2px solid #bbf7d0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.meal-alarm-bell-icon {
+    font-size: 1.8rem;
+    animation: bellShake 1s infinite alternate ease-in-out;
+}
+
+@keyframes bellShake {
+    0% { transform: rotate(-15deg); }
+    100% { transform: rotate(15deg); }
+}
+
+.meal-alarm-bell-ping {
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    border: 2px solid var(--color-primary, #16a34a);
+    opacity: 0.75;
+    animation: bellPing 1.5s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@keyframes bellPing {
+    0% {
+        transform: scale(1);
+        opacity: 0.8;
+    }
+    100% {
+        transform: scale(1.35);
+        opacity: 0;
+    }
+}
+
+.meal-alarm-headings {
+    flex: 1;
+    min-width: 0;
+}
+
+.meal-alarm-badge-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 4px;
+}
+
+.meal-alarm-tag {
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    color: var(--color-primary-dark, #15803d);
+    background: #dcfce7;
+    padding: 2px 8px;
+    border-radius: 999px;
+}
+
+.meal-alarm-test-badge {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #475569;
+    background: #f1f5f9;
+    padding: 2px 6px;
+    border-radius: 999px;
+    border: 1px solid #cbd5e1;
+}
+
+.meal-alarm-title {
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: #0f172a;
+    margin: 0 0 4px 0;
+    line-height: 1.25;
+}
+
+.meal-alarm-subtitle {
+    font-size: 0.88rem;
+    color: #475569;
+    line-height: 1.4;
+}
+
+.meal-alarm-audio-status-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: var(--radius-md, 8px);
+    padding: 8px 12px;
+    margin-bottom: var(--space-5, 20px);
+}
+
+.meal-alarm-chime-info {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #334155;
+}
+
+.meal-alarm-mute-btn {
+    background: none;
+    border: 1px solid #cbd5e1;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    color: #475569;
+    transition: all 0.15s ease;
+}
+
+.meal-alarm-mute-btn:hover {
+    background: #ffffff;
+    color: #0f172a;
+    border-color: #94a3b8;
+}
+
+.meal-alarm-actions {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr;
+    gap: 10px;
+    margin-bottom: var(--space-4, 16px);
+}
+
+@media (max-width: 520px) {
+    .meal-alarm-actions {
+        grid-template-columns: 1fr;
+    }
+}
+
+.alarm-btn-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 14px;
+    border-radius: var(--radius-md, 8px);
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    border: none;
+    transition: all 0.18s ease;
+}
+
+.alarm-btn-action.primary {
+    background: var(--color-primary, #16a34a);
+    color: #ffffff;
+    box-shadow: 0 2px 6px rgba(22, 163, 74, 0.3);
+}
+
+.alarm-btn-action.primary:hover {
+    background: var(--color-primary-dark, #15803d);
+}
+
+.alarm-btn-action.snooze {
+    background: #f8fafc;
+    color: #334155;
+    border: 1.5px solid #cbd5e1;
+}
+
+.alarm-btn-action.snooze:hover {
+    background: #f1f5f9;
+    border-color: #94a3b8;
+}
+
+.alarm-btn-action.dismiss {
+    background: #fef2f2;
+    color: #b91c1c;
+    border: 1.5px solid #fecaca;
+}
+
+.alarm-btn-action.dismiss:hover {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.meal-alarm-disclaimer {
+    font-size: 0.76rem;
+    color: #64748b;
+    line-height: 1.35;
+    padding-top: 8px;
+    border-top: 1px dashed #e2e8f0;
+}

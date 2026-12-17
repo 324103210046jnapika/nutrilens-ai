@@ -1,0 +1,605 @@
+{
+  "experiment": "Option A: 100% Genuine Real Food Baseline",
+  "timestamp": "2026-10-07T22:14:57Z",
+  "dataset": {
+    "source": "backend/python_cv/dataset_real",
+    "train_images": 128,
+    "val_images": 32,
+    "test_images": 32,
+    "total_images": 192,
+    "classes_count": 16
+  },
+  "training_configuration": {
+    "model": "yolov8n.pt",
+    "epochs_max": 60,
+    "early_stopping_patience": 15,
+    "batch_size": 8,
+    "imgsz": 640,
+    "optimizer": "AdamW",
+    "lr0": 0.001,
+    "weight_decay": 0.0005,
+    "hsv_h": 0.015,
+    "hsv_s": 0.5,
+    "hsv_v": 0.3,
+    "degrees": 10.0,
+    "fliplr": 0.5,
+    "close_mosaic": 10,
+    "training_time_seconds": 3309.42
+  },
+  "best_epoch_info": {
+    "best_epoch": 51,
+    "train_box_loss": 0.62812,
+    "train_cls_loss": 2.65509,
+    "train_dfl_loss": 1.41515,
+    "val_box_loss": 0.87581,
+    "val_cls_loss": 3.04134,
+    "val_dfl_loss": 1.82175,
+    "val_precision": 0.14146,
+    "val_recall": 0.36785,
+    "val_mAP50": 0.35872,
+    "val_mAP50_95": 0.2888
+  },
+  "validation_metrics": {
+    "precision": 0.14217909491354924,
+    "recall": 0.35447265277983875,
+    "mAP50": 0.35871695370696355,
+    "mAP50_95": 0.28879793604422976
+  },
+  "test_metrics": {
+    "precision": 0.18265537467986373,
+    "recall": 0.375,
+    "mAP50": 0.341677194761708,
+    "mAP50_95": 0.2742288140942189,
+    "true_positives": 7,
+    "partial_matches": 1,
+    "false_negatives": 9,
+    "false_positives": 15
+  },
+  "per_class_test_metrics": {
+    "oatmeal": {
+      "precision": 0.24629833327995826,
+      "recall": 1.0,
+      "mAP50": 0.5375833333333333,
+      "mAP50_95": 0.5375833333333333
+    },
+    "berries": {
+      "precision": 0.3009711812246702,
+      "recall": 0.5,
+      "mAP50": 0.45263333333333344,
+      "mAP50_95": 0.45263333333333344
+    },
+    "almond_butter": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "mAP50": 0.1592,
+      "mAP50_95": 0.1592
+    },
+    "chicken": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "mAP50": 0.11910000000000003,
+      "mAP50_95": 0.11910000000000003
+    },
+    "rice": {
+      "precision": 0.43720175836598685,
+      "recall": 0.5,
+      "mAP50": 0.2646666666666667,
+      "mAP50_95": 0.2646666666666667
+    },
+    "broccoli": {
+      "precision": 0.10398824588110113,
+      "recall": 0.5,
+      "mAP50": 0.4493333333333334,
+      "mAP50_95": 0.4493333333333334
+    },
+    "dal": {
+      "precision": 0.09315003724536738,
+      "recall": 0.5,
+      "mAP50": 0.2551428571428572,
+      "mAP50_95": 0.2551428571428572
+    },
+    "egg": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "mAP50": 0.07055263157894734,
+      "mAP50_95": 0.07055263157894734
+    },
+    "salmon": {
+      "precision": 0.08321554963182429,
+      "recall": 0.5,
+      "mAP50": 0.13298039215686272,
+      "mAP50_95": 0.13298039215686272
+    },
+    "avocado": {
+      "precision": 0.1708598142959447,
+      "recall": 1.0,
+      "mAP50": 0.5182272727272725,
+      "mAP50_95": 0.5182272727272725
+    },
+    "bread": {
+      "precision": 0.23503467996829758,
+      "recall": 0.5,
+      "mAP50": 0.5597857142857144,
+      "mAP50_95": 0.5597857142857144
+    },
+    "quinoa": {
+      "precision": 1.0,
+      "recall": 0.0,
+      "mAP50": 0.48011538461538467,
+      "mAP50_95": 0.48011538461538467
+    },
+    "asparagus": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "mAP50": 0.199,
+      "mAP50_95": 0.199
+    },
+    "salad": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "mAP50": 0.0004805825242718446,
+      "mAP50_95": 0.0004805825242718446
+    },
+    "tofu": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "mAP50": 0.04019285714285714,
+      "mAP50_95": 0.04019285714285714
+    },
+    "sweet_potato": {
+      "precision": 0.2517663949846693,
+      "recall": 1.0,
+      "mAP50": 0.14866666666666667,
+      "mAP50_95": 0.14866666666666667
+    }
+  },
+  "test_inspections": [
+    {
+      "image": "real_test_0000_oatmeal.jpg",
+      "ground_truth": [
+        "oatmeal"
+      ],
+      "predictions": [
+        {
+          "class": "oatmeal",
+          "confidence": 0.6287
+        }
+      ],
+      "status": "TRUE POSITIVE (Accurate)",
+      "vis_file": "D:\\nutrition-app\\backend\\python_cv\\test_predictions_real\\pred_real_test_0000_oatmeal.jpg"
+    },
+    {
+      "image": "real_test_0001_oatmeal.jpg",
+      "ground_truth": [
+        "oatmeal"
+      ],
+      "predictions": [
+        {
+          "class": "dal",
+          "confidence": 0.2609
+        }
+      ],
+      "status": "FALSE POSITIVE (Misclassified)",
+      "vis_file": "D:\\nutrition-app\\backend\\python_cv\\test_predictions_real\\pred_real_test_0001_oatmeal.jpg"
+    },
+    {
+      "image": "real_test_0002_berries.jpg",
+      "ground_truth": [
+        "berries"
+      ],
+      "predictions": [
+        {
+          "class": "berries",
+          "confidence": 0.5256
+        }
+      ],
+      "status": "TRUE POSITIVE (Accurate)",
+      "vis_file": "D:\\nutrition-app\\backend\\python_cv\\test_predictions_real\\pred_real_test_0002_berries.jpg"
+    },
+    {
+      "image": "real_test_0003_berries.jpg",
+      "ground_truth": [
+        "berries"
+      ],
+      "predictions": [],
+      "status": "FALSE NEGATIVE (Missed)",
+      "vis_file": "D:\\nutrition-app\\backend\\python_cv\\test_predictions_real\\pred_real_test_0003_berries.jpg"
+    },
+    {
+      "image": "real_test_0004_almond_butter.jpg",
+      "ground_truth": [
+        "almond_butter"
+      ],
+      "predictions": [],
+      "status": "FALSE NEGATIVE (Missed)",
+      "vis_file": "D:\\nutrition-app\\backend\\python_cv\\test_predictions_real\\pred_real_test_0004_almond_butter.jpg"
+    },
+    {
+      "image": "real_test_0005_almond_butter.jpg",
+      "ground_truth": [
+        "almond_butter"
+      ],
+      "predictions": [],
+      "status": "FALSE NEGATIVE (Missed)",
+      "vis_file": "D:\\nutrition-app\\backend\\python_cv\\test_predictions_real\\pred_real_test_0005_almond_butter.jpg"
+    },
+    {
+      "image": "real_test_0006_chicken.jpg",
+      "ground_truth": [
+        "chicken"
+      ],
+      "predictions": [],
+      "status": "FALSE NEGATIVE (Missed)",
+      "vis_file": "D:\\nutrition-app\\backend\\python_cv\\test_predictions_real\\pred_real_test_0006_chicken.jpg"
+    },
+    {
+      "image": "real_test_0007_chicken.jpg",
+      "ground_truth": [
+        "chicken"
+      ],
+      "predictions": [
+        {
+          "class": "broccoli",
+          "confidence": 0.4557
+        },
+        {
+          "class": "avocado",
+          "confidence": 0.264
+        }
+      ],
+      "status": "FALSE POSITIVE (Misclassified)",
+      "vis_file": "D:\\nutrition-app\\backend\\python_cv\\test_predictions_real\\pred_real_test_0007_chicken.jpg"
+    },
+    {
+      "image": "real_test_0008_rice.jpg",
+      "ground_truth": [
+        "rice"
+      ],
+      "predictions": [
+        {
+          "class": "rice",
+          "confidence": 0.3611
+        },
+        {
+          "class": "oatmeal",
+          "confidence": 0.1589
+        }
+      ],
+      "status": "PARTIAL MATCH",
+      "vis_file": "D:\\nutrition-app\\backend\\python_cv\\test_predictions_real\\pred_real_test_0008_rice.jpg"
+    },
+    {
+      "image": "real_test_0009_rice.jpg",
+      "ground_truth": [
+        "rice"
+      ],
+      "predictions": [
+        {
+          "class": "egg",
+          "confidence": 0.1996
+        },
+        {
+          "class": "bread",
+          "confidence": 0.164
+        }
+      ],
+      "status": "FALSE POSITIVE (Misclassified)",
+      "vis_file": "D:\\nutrition-app\\backend\\python_cv\\test_predictions_real\\pred_real_test_0009_rice.jpg"
+    },
+    {
+      "image": "real_test_0010_broccoli.jpg",
+      "ground_truth": [
+        "broccoli"
+      ],
+      "predictions": [],
+      "status": "FALSE NEGATIVE (Missed)",
+      "vis_file": "D:\\nutrition-app\\backend\\python_cv\\test_predictions_real\\pred_real_test_0010_broccoli.jpg"
+    },
+    {
+      "image": "real_test_0011_broccoli.jpg",
+      "ground_truth": [
+        "broccoli"
+      ],
+      "predictions": [
+        {
+          "class": "broccoli",
+          "confidence": 0.7835
+        }
+      ],
+      "status": "TRUE POSITIVE (Accurate)",
+      "vis_file": "D:\\nutrition-app\\backend\\python_cv\\test_predictions_real\\pred_real_test_0011_broccoli.jpg"
+    },
+    {
+      "image": "real_test_0012_dal.jpg",
+      "ground_truth": [
+        "dal"
+      ],
+      "predictions": [
+        {
+          "class": "dal",
+          "confidence": 0.186
+        }
+      ],
+      "status": "TRUE POSITIVE (Accurate)",
+      "vis_file": "D:\\nutrition-app\\backend\\python_cv\\test_predictions_real\\pred_real_test_0012_dal.jpg"
+    },
+    {
+      "image": "real_test_0013_dal.jpg",
+      "ground_truth": [
+        "dal"
+      ],
+      "predictions": [],
+      "status": "FALSE NEGATIVE (Missed)",
+      "vis_file": "D:\\nutrition-app\\backend\\python_cv\\test_predictions_real\\pred_real_test_0013_dal.jpg"
+    },
+    {
+      "image": "real_test_0014_egg.jpg",
+      "ground_truth": [
+        "egg"
+      ],
+      "predictions": [
+        {
+          "class": "dal",
+          "confidence": 0.2233
+        }
+      ],
+      "status": "FALSE POSITIVE (Misclassified)",
+      "vis_file": "D:\\nutrition-app\\backend\\python_cv\\test_predictions_real\\pred_real_test_0014_egg.jpg"
+    },
+    {
+      "image": "real_test_0015_egg.jpg",
+      "ground_truth": [
+        "egg"
+      ],
+      "predictions": [
+        {
+          "class": "broccoli",
+          "confidence": 0.5187
+        }
+      ],
+      "status": "FALSE POSITIVE (Misclassified)",
+      "vis_file": "D:\\nutrition-app\\backend\\python_cv\\test_predictions_real\\pred_real_test_0015_egg.jpg"
+    },
+    {
+      "image": "real_test_0016_salmon.jpg",
+      "ground_truth": [
+        "salmon"
+      ],
+      "predictions": [
+        {
+          "class": "avocado",
+          "confidence": 0.3569
+        },
+        {
+          "class": "broccoli",
+          "confidence": 0.3527
+        }
+      ],
+      "status": "FALSE POSITIVE (Misclassified)",
+      "vis_file": "D:\\nutrition-app\\backend\\python_cv\\test_predictions_real\\pred_real_test_0016_salmon.jpg"
+    },
+    {
+      "image": "real_test_0017_salmon.jpg",
+      "ground_truth": [
+        "salmon"
+      ],
+      "predictions": [
+        {
+          "class": "sweet_potato",
+          "confidence": 0.5461
+        },
+        {
+          "class": "sweet_potato",
+          "confidence": 0.5319
+        },
+        {
+          "class": "salad",
+          "confidence": 0.3277
+        },
+        {
+          "class": "oatmeal",
+          "confidence": 0.2635
+        },
+        {
+          "class": "dal",
+          "confidence": 0.232
+        },
+        {
+          "class": "salad",
+          "confidence": 0.2188
+        },
+        {
+          "class": "tofu",
+          "confidence": 0.1738
+        }
+      ],
+      "status": "FALSE POSITIVE (Misclassified)",
+      "vis_file": "D:\\nutrition-app\\backend\\python_cv\\test_predictions_real\\pred_real_test_0017_salmon.jpg"
+    },
+    {
+      "image": "real_test_0018_avocado.jpg",
+      "ground_truth": [
+        "avocado"
+      ],
+      "predictions": [
+        {
+          "class": "avocado",
+          "confidence": 0.3758
+        }
+      ],
+      "status": "TRUE POSITIVE (Accurate)",
+      "vis_file": "D:\\nutrition-app\\backend\\python_cv\\test_predictions_real\\pred_real_test_0018_avocado.jpg"
+    },
+    {
+      "image": "real_test_0019_avocado.jpg",
+      "ground_truth": [
+        "avocado"
+      ],
+      "predictions": [],
+      "status": "FALSE NEGATIVE (Missed)",
+      "vis_file": "D:\\nutrition-app\\backend\\python_cv\\test_predictions_real\\pred_real_test_0019_avocado.jpg"
+    },
+    {
+      "image": "real_test_0020_bread.jpg",
+      "ground_truth": [
+        "bread"
+      ],
+      "predictions": [
+        {
+          "class": "bread",
+          "confidence": 0.1818
+        }
+      ],
+      "status": "TRUE POSITIVE (Accurate)",
+      "vis_file": "D:\\nutrition-app\\backend\\python_cv\\test_predictions_real\\pred_real_test_0020_bread.jpg"
+    },
+    {
+      "image": "real_test_0021_bread.jpg",
+      "ground_truth": [
+        "bread"
+      ],
+      "predictions": [
+        {
+          "class": "rice",
+          "confidence": 0.464
+        }
+      ],
+      "status": "FALSE POSITIVE (Misclassified)",
+      "vis_file": "D:\\nutrition-app\\backend\\python_cv\\test_predictions_real\\pred_real_test_0021_bread.jpg"
+    },
+    {
+      "image": "real_test_0022_quinoa.jpg",
+      "ground_truth": [
+        "quinoa"
+      ],
+      "predictions": [],
+      "status": "FALSE NEGATIVE (Missed)",
+      "vis_file": "D:\\nutrition-app\\backend\\python_cv\\test_predictions_real\\pred_real_test_0022_quinoa.jpg"
+    },
+    {
+      "image": "real_test_0023_quinoa.jpg",
+      "ground_truth": [
+        "quinoa"
+      ],
+      "predictions": [],
+      "status": "FALSE NEGATIVE (Missed)",
+      "vis_file": "D:\\nutrition-app\\backend\\python_cv\\test_predictions_real\\pred_real_test_0023_quinoa.jpg"
+    },
+    {
+      "image": "real_test_0024_asparagus.jpg",
+      "ground_truth": [
+        "asparagus"
+      ],
+      "predictions": [
+        {
+          "class": "avocado",
+          "confidence": 0.2404
+        }
+      ],
+      "status": "FALSE POSITIVE (Misclassified)",
+      "vis_file": "D:\\nutrition-app\\backend\\python_cv\\test_predictions_real\\pred_real_test_0024_asparagus.jpg"
+    },
+    {
+      "image": "real_test_0025_asparagus.jpg",
+      "ground_truth": [
+        "asparagus"
+      ],
+      "predictions": [
+        {
+          "class": "avocado",
+          "confidence": 0.2215
+        }
+      ],
+      "status": "FALSE POSITIVE (Misclassified)",
+      "vis_file": "D:\\nutrition-app\\backend\\python_cv\\test_predictions_real\\pred_real_test_0025_asparagus.jpg"
+    },
+    {
+      "image": "real_test_0026_salad.jpg",
+      "ground_truth": [
+        "salad"
+      ],
+      "predictions": [
+        {
+          "class": "avocado",
+          "confidence": 0.2174
+        }
+      ],
+      "status": "FALSE POSITIVE (Misclassified)",
+      "vis_file": "D:\\nutrition-app\\backend\\python_cv\\test_predictions_real\\pred_real_test_0026_salad.jpg"
+    },
+    {
+      "image": "real_test_0027_salad.jpg",
+      "ground_truth": [
+        "salad"
+      ],
+      "predictions": [
+        {
+          "class": "avocado",
+          "confidence": 0.379
+        }
+      ],
+      "status": "FALSE POSITIVE (Misclassified)",
+      "vis_file": "D:\\nutrition-app\\backend\\python_cv\\test_predictions_real\\pred_real_test_0027_salad.jpg"
+    },
+    {
+      "image": "real_test_0028_tofu.jpg",
+      "ground_truth": [
+        "tofu"
+      ],
+      "predictions": [
+        {
+          "class": "salmon",
+          "confidence": 0.1973
+        }
+      ],
+      "status": "FALSE POSITIVE (Misclassified)",
+      "vis_file": "D:\\nutrition-app\\backend\\python_cv\\test_predictions_real\\pred_real_test_0028_tofu.jpg"
+    },
+    {
+      "image": "real_test_0029_tofu.jpg",
+      "ground_truth": [
+        "tofu"
+      ],
+      "predictions": [
+        {
+          "class": "sweet_potato",
+          "confidence": 0.6544
+        }
+      ],
+      "status": "FALSE POSITIVE (Misclassified)",
+      "vis_file": "D:\\nutrition-app\\backend\\python_cv\\test_predictions_real\\pred_real_test_0029_tofu.jpg"
+    },
+    {
+      "image": "real_test_0030_sweet_potato.jpg",
+      "ground_truth": [
+        "sweet_potato"
+      ],
+      "predictions": [
+        {
+          "class": "almond_butter",
+          "confidence": 0.4462
+        },
+        {
+          "class": "almond_butter",
+          "confidence": 0.2697
+        }
+      ],
+      "status": "FALSE POSITIVE (Misclassified)",
+      "vis_file": "D:\\nutrition-app\\backend\\python_cv\\test_predictions_real\\pred_real_test_0030_sweet_potato.jpg"
+    },
+    {
+      "image": "real_test_0031_sweet_potato.jpg",
+      "ground_truth": [
+        "sweet_potato"
+      ],
+      "predictions": [
+        {
+          "class": "sweet_potato",
+          "confidence": 0.5009
+        }
+      ],
+      "status": "TRUE POSITIVE (Accurate)",
+      "vis_file": "D:\\nutrition-app\\backend\\python_cv\\test_predictions_real\\pred_real_test_0031_sweet_potato.jpg"
+    }
+  ]
+}

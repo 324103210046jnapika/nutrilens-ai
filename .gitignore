@@ -1,0 +1,90 @@
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Node.js
+node_modules/
+
+# React build
+build/
+
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Logs and temporary files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# Local databases and backups
+*.sqlite
+*.sqlite3
+*.db
+mongodump/
+database-backup/
+backups/
+
+# Training outputs and local utilities
+runs/
+tools/
+/yolov8n.pt
+
+# User-uploaded meal photos and files
+backend/uploads/
+
+# Temporary backup copies
+*.bak
+*.bak_*
+
+# Stray pip version-redirect artifacts in root
+=1.21.0
+=2.0.0
+=4.6.0
+=6.0
+=8.0.0
+=9.0.0
+
+# Temporary scratch tests and debugging files
+backend/scratch/
+
+# Generated computer vision validation outputs
+backend/python_cv/validation_outputs/
+
+# Pretrained YOLO base weights
+backend/python_cv/yolov8n.pt
+backend/python_cv/yolov8s.pt
+
+# Experimental model checkpoints
+backend/python_cv/models/experiment_*/
+backend/python_cv/runs_*/
+backend/python_cv/training/
+
+# Keep only the selected production model
+
+# Python training datasets
+backend/python_cv/dataset/
+backend/python_cv/dataset_*/
+backend/python_cv/real_food_cache/
+
+# Python training and evaluation artifacts
+backend/python_cv/runs/
+backend/python_cv/runs_*/
+backend/python_cv/validation_outputs/
+backend/python_cv/real_benchmark_suite*/
+backend/python_cv/real_test_suite*/
+backend/python_cv/new_benchmark_suite*/
+backend/python_cv/test_predictions_real/
+backend/python_cv/calibration_v3_1/
+
+# Generated evaluation images and reports
+backend/python_cv/*.jpg
+backend/python_cv/*_results.json
+
+# Python cache
+backend/python_cv/__pycache__/

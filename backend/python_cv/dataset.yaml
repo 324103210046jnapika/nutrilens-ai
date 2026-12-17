@@ -1,0 +1,23 @@
+path: D:/nutrition-app/backend/python_cv/dataset
+train: images/train
+val: images/val
+test: images/test
+
+nc: 16
+names:
+  0: oatmeal
+  1: berries
+  2: almond_butter
+  3: chicken
+  4: rice
+  5: broccoli
+  6: dal
+  7: egg
+  8: salmon
+  9: avocado
+  10: bread
+  11: quinoa
+  12: asparagus
+  13: salad
+  14: tofu
+  15: sweet_potato

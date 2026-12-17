@@ -1,0 +1,49 @@
+{
+  "architecture": "YOLOv8n Transfer Learning",
+  "baseWeights": "yolov8n.pt",
+  "numClasses": 16,
+  "classes": [
+    "oatmeal",
+    "berries",
+    "almond_butter",
+    "chicken",
+    "rice",
+    "broccoli",
+    "dal",
+    "egg",
+    "salmon",
+    "avocado",
+    "bread",
+    "quinoa",
+    "asparagus",
+    "salad",
+    "tofu",
+    "sweet_potato"
+  ],
+  "dataset": {
+    "trainImages": 320,
+    "valImages": 65,
+    "testImages": 65,
+    "totalImages": 450
+  },
+  "training": {
+    "epochs": 15,
+    "batchSize": 16,
+    "imageSize": 640,
+    "trainingTimeSec": 3678.89
+  },
+  "validationMetrics": {
+    "precision": 0.996104857672919,
+    "recall": 1.0,
+    "mAP50": 0.995,
+    "mAP50_95": 0.9716840251416287,
+    "fitness": 0.9716840251416287
+  },
+  "testMetrics": {
+    "precision": 0.9939028696018678,
+    "recall": 0.9994591418827246,
+    "mAP50": 0.995,
+    "mAP50_95": 0.9615960542335952
+  },
+  "timestamp": "2026-10-07T20:39:00Z"
+}

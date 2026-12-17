@@ -1,0 +1,41 @@
+{
+  "name": "backend",
+  "version": "1.0.0",
+  "description": "",
+  "main": "server.js",
+  "scripts": {
+    "test": "node scratch/test_plate_scanning_bugfix.js && node scratch/test_features_e2e.js && node scratch/test_reliability_benchmark.js",
+    "test:stage1": "node scratch/test_stage1_gemini_vision.js",
+    "test:stage2": "node scratch/test_stage2_yolo_fallback.js",
+    "test:stage3": "node scratch/test_stage3_plan_comparison.js",
+    "test:fallback": "node scratch/test_recognition_fallback_reliability.js",
+    "test:alarms": "node scratch/test_stale_alarm_invalidation.js",
+    "test:placeholder": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@google/genai": "^2.27.0",
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "express-rate-limit": "^8.7.0",
+    "helmet": "^8.3.0",
+    "jpeg-js": "^0.4.4",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.9.2",
+    "multer": "^2.4.0",
+    "nodemailer": "^9.0.5",
+    "pngjs": "^7.0.0",
+    "resend": "^6.19.0",
+    "web-push": "^3.6.7"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14",
+    "puppeteer-core": "^25.14.0"
+  }
+}
